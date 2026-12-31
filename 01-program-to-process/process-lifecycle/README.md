@@ -24,8 +24,9 @@ A `.c` file only sits on disk. Once it is compiled and run, it becomes a **proce
 | `io_streams.c` | Reads a name and greets you | stdin and stdout |
 | `exit_codes.c` | Exits 0 for a positive number, otherwise 1 | Exit status |
 | `conditionals.c` | Continues (5 second sleep, exit 0) or aborts (exit 1) | Control flow and exit status |
-
 <br>
+
+---
 
 ## [-] Commands
  
@@ -38,8 +39,10 @@ gcc io_streams.c -o io_streams
 gcc exit_codes.c -o exit_codes
 gcc conditionals.c -o conditionals
 ```
- 
-### 1. Long-running process
+
+---
+
+#### 1. Long-running process
  
 ```bash
 ./long_running_ps &
@@ -48,7 +51,7 @@ ps aux | grep 'long_running_ps'
  
 `&` runs it in the background so the same terminal can inspect it. 
  
-### 2. PID and PPID
+#### 2. PID and PPID
  
 ```bash
 ./pid_and_ppid &
@@ -59,7 +62,7 @@ echo "Shell PID: $$"
 `$!` gives the most recent background process's PID. `$$` gives the PID of the shell.  
 The program's PPID should match the shell's PID, because the shell started it.
  
-### 3. Input and output
+#### 3. Input and output
  
 ```bash
 ./io_streams
@@ -74,7 +77,7 @@ echo "Aryan" | ./io_streams
  
 Here, it feeds stdin from a pipe instead of being prompted. The program does not wait (as the input is already passed), but the "Enter your name" prompt still prints in the same line. 
  
-### 4. Exit codes
+#### 4. Exit codes
  
 ```bash
 echo 5 | ./exit_codes # positive int -> success
@@ -84,7 +87,7 @@ echo -3 | ./exit_codes # negative int -> failure
 echo "exit: $?"    # exit: 1
 ```
  
-### 5. Continue or abort
+#### 5. Continue or abort
  
 ```bash
 ./conditionals    # enter 1 or 0
