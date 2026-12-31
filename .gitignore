@@ -1,0 +1,7 @@
+# ignore files with no extension (compiled binaries)
+*
+!*/
+!*.*
+*.o
+*.out
+!**/compilation-flow/sample.o
