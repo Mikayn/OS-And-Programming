@@ -68,7 +68,7 @@ The program's PPID should match the shell's PID, because the shell started it.
 ./io_streams
 # Enter a name
 ```
-
+<br>
 Here, the user enters the name after the program waits for an input. 
 
 ```bash
