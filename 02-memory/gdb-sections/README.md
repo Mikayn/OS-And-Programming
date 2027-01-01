@@ -3,6 +3,15 @@
 ## [-] Objective
  
 Use GDB to see where code, constant strings and initialised variables sit in memory.
+
+## [-] Prior Information to Know
+ 
+- **What does `-g` do?** Adds debugging information, such as line numbers and variable names.
+- **What is a breakpoint?** A point where GDB pauses the program.
+- **`.data` vs `.bss`?** `.data` holds globals with non-zero starting values. `.bss` holds uninitialised or zero ones.
+- **Pointer vs string?** The pointer is in `.data` and can be changed. The text it points to is in `.rodata` and cannot.
+
+---
  
 ## [-] Laboratory Procedures
  
@@ -60,3 +69,17 @@ $3 = (const char **) 0x555555558028 <text_string_literal>
 ```
  
 ---
+
+## [-] Section Addresses
+
+| Section | Start | End |
+|---|---|---|
+| `.text` | `0x555555555060` | `0x5555555551e7` |
+| `.rodata` | `0x555555556000` | `0x5555555560e8` |
+| `.data` | `0x555555558010` | `0x555555558030` |
+| `.bss` | `0x555555558030` | `0x555555558038` |
+
+---
+
+## [-] Verification Questions
+
